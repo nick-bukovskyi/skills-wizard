@@ -20,7 +20,7 @@ import {
 } from "../shared/ipc/ipc.schema";
 import type { WizardApi } from "../shared/ipc/ipc.types";
 import { loadCatalog } from "./catalog-loader";
-import { findDesktopApp } from "./environment";
+import { findDesktopApp, findStoreApp, openStoreApp } from "./environment";
 import { snapshotDir } from "./main.constants";
 
 const homes = resolveHomes(homedir(), process.env);
@@ -39,7 +39,10 @@ export function registerIpcHandlers(searchPath: string): void {
       searchPath,
       apps: {
         claude: await findDesktopApp("claude://"),
-        codex: await findDesktopApp("codex://"),
+        // The ChatGPT app that replaced the Codex app kept the OpenAI.Codex package name
+        codex:
+          (await findDesktopApp("codex://")) ??
+          (await findStoreApp("OpenAI.Codex")),
       },
     });
 
@@ -123,6 +126,11 @@ export function registerIpcHandlers(searchPath: string): void {
 
       if (!desktopApp) {
         throw new Error(`No desktop app was found for ${tool}`);
+      }
+
+      if (desktopApp.kind === "store") {
+        openStoreApp(desktopApp.appId);
+        return;
       }
 
       const failure = await shell.openPath(desktopApp.path);
