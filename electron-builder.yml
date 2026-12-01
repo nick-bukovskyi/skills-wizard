@@ -1,0 +1,19 @@
+appId: com.skillswizard.app
+productName: Skills Wizard
+directories:
+  output: dist
+files:
+  - out/**
+  - package.json
+extraResources:
+  - from: snapshot
+    to: snapshot
+mac:
+  target: zip
+  category: public.app-category.developer-tools
+  # Apple Silicon refuses to launch unsigned apps, so sign ad hoc; hardened runtime would reject Electron's own signature
+  identity: "-"
+  hardenedRuntime: false
+win:
+  target: portable
+  signExecutable: false
