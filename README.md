@@ -12,21 +12,22 @@ A small desktop app for macOS and Windows that sets up Claude Code and Codex wit
 - **Shows the plan first.** Nothing is written until you review the changes and click Install.
 - **Can undo.** Every replaced or merged file is backed up first, and Restore last backup undoes the most recent run.
 
-## Download
+## Download and run
 
-Get the latest version from the [Releases page](https://github.com/nick-bukovskyi/skills-wizard/releases/latest):
+Get the latest version from the [Releases page](https://github.com/nick-bukovskyi/skills-wizard/releases/latest). The app is not signed, so the first launch shows a security warning. This is expected.
 
-- **macOS:** `Skills-Wizard-<version>-mac.zip` (Apple silicon and Intel)
-- **Windows:** `Skills-Wizard-<version>-windows.exe` (runs without an install step)
+**macOS** (Apple silicon and Intel)
 
-## Opening the app
+1. Download `Skills-Wizard-<version>-mac.zip` and unzip it.
+2. Open Skills Wizard. macOS blocks it the first time.
+3. Go to System Settings > Privacy & Security, scroll down, and click Open Anyway.
 
-The app is not signed, so the first launch shows a warning.
+**Windows**
 
-- **macOS:** unzip the app and open it. When macOS blocks it, go to System Settings > Privacy & Security and click Open Anyway.
-- **Windows:** when SmartScreen shows "Windows protected your PC", click More info, then Run anyway.
+1. Download `Skills-Wizard-<version>-windows.exe`. It runs without an install step.
+2. Open it. When SmartScreen shows "Windows protected your PC", click More info, then Run anyway.
 
-New Claude Code and Codex sessions pick up the changes.
+When the install is done, start a new Claude Code or Codex session to use the changes.
 
 ## Building it
 
