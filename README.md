@@ -12,7 +12,7 @@ A small desktop app for macOS and Windows that sets up Claude Code and Codex wit
 - **Shows the plan first.** Nothing is written until you review the changes and click Install.
 - **Can undo.** Every replaced or merged file is backed up first, and Restore last backup undoes the most recent run.
 
-## Download and run
+## Download and Run
 
 Get the latest version from the [Releases page](https://github.com/nick-bukovskyi/skills-wizard/releases/latest). The app is not signed, so the first launch shows a security warning. This is expected.
 
