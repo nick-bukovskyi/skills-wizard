@@ -37,7 +37,7 @@ export function ToolsStep({
   onNext,
 }: ToolsStepProps) {
   const device = deviceName(platform);
-  const isNoneFound = tools.every((status) => status.state === "not-found");
+  const isNoneInstalled = tools.every((status) => status.state !== "installed");
 
   function handleToggle(tool: Tool) {
     onTargetsChange(
@@ -54,8 +54,8 @@ export function ToolsStep({
       <header className="pane-head">
         <h1>Where should the files go?</h1>
         <p>
-          {isNoneFound
-            ? `Neither tool was found on this ${device}. You can still turn one on: files go in place and work once you install it.`
+          {isNoneInstalled
+            ? `Neither tool is installed on this ${device}. You can still turn one on: files go in place and work once you install it.`
             : `Turn on the tools to install into. Tools found on this ${device} are already on.`}
         </p>
       </header>
@@ -83,7 +83,7 @@ export function ToolsStep({
                     {displayPath(status.home, homeDir, platform)}
                   </span>
                 </div>
-                {status.state === "not-found" &&
+                {status.state !== "installed" &&
                   targets.includes(status.tool) && (
                     <div className="row-sub warning-text">
                       {TOOL_NAMES[status.tool]} is not installed. The files go

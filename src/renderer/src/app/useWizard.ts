@@ -51,7 +51,7 @@ export function useWizard() {
     setLoadedAt(new Date());
     setTargets(
       state.tools
-        .filter((status) => status.state !== "not-found")
+        .filter((status) => status.state === "installed")
         .map((status) => status.tool),
     );
     setSelection(state.catalog.items.map((item) => item.id));
