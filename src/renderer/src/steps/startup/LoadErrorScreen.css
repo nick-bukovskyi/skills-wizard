@@ -1,0 +1,31 @@
+.load-error-icon {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.load-error-icon .icon {
+  width: 26px;
+  height: 26px;
+}
+
+.error-box {
+  max-width: 520px;
+  max-height: 150px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  overflow: auto;
+  border-radius: 8px;
+  border: 0.5px solid var(--sep);
+  background: var(--group);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text2);
+  text-align: left;
+  word-break: break-word;
+}

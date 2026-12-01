@@ -5,8 +5,8 @@ import path from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { catalogSchema } from "../../src/shared/catalog";
-import { resolveHomes, type Homes } from "../../src/engine/locations";
+import { resolveHomes, type Homes } from "../../src/engine/locations/homes";
+import { catalogSchema } from "../../src/shared/catalog/catalog.schema";
 import { collectSnapshot } from "./collect";
 import type { ManifestItem } from "./manifest";
 
@@ -28,6 +28,7 @@ Helper body
 
 const alpha: ManifestItem = {
   id: "alpha",
+  title: "Alpha",
   type: "skill",
   tools: ["claude", "codex"],
   summary: "Alpha skill",
@@ -35,6 +36,7 @@ const alpha: ManifestItem = {
 };
 const helper: ManifestItem = {
   id: "helper",
+  title: "Helper",
   type: "agent",
   tools: ["claude", "codex"],
   summary: "Helper agent",
@@ -126,6 +128,12 @@ describe("collectSnapshot", () => {
       change: () => rm(path.join(homes.codex, "agents/helper.toml")),
       items: manifest,
       error: /helper.*codex.*missing/,
+    },
+    {
+      problem: "a title is empty",
+      change: async () => {},
+      items: [{ ...alpha, title: " " }, helper],
+      error: /alpha.*title/,
     },
     {
       problem: "a summary is empty",

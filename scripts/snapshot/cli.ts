@@ -4,7 +4,7 @@ import path from "node:path";
 
 import { z } from "zod";
 
-import { resolveHomes } from "../../src/engine/locations";
+import { resolveHomes } from "../../src/engine/locations/homes";
 import { collectSnapshot } from "./collect";
 import { manifest } from "./manifest";
 

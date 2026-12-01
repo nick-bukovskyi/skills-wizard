@@ -1,0 +1,78 @@
+.popup {
+  height: 24px;
+  min-width: 106px;
+  padding: 0 6px 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-radius: 6px;
+  border: 0.5px solid var(--sep);
+  background: var(--win);
+  box-shadow: 0 0.5px 1.5px rgba(0, 0, 0, 0.12);
+  font-size: 12px;
+}
+
+.popup:hover {
+  background: var(--group);
+}
+
+.popup .icon {
+  width: 12px;
+  height: 12px;
+  color: var(--text2);
+  stroke-width: 2.4;
+}
+
+.popup[data-small] {
+  min-width: 0;
+  height: 22px;
+  font-size: 11.5px;
+}
+
+.menu button {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  text-align: left;
+}
+
+.menu button:hover,
+.menu button:focus-visible {
+  background: var(--focus);
+  outline: none;
+}
+
+.menu-check {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin-top: 1px;
+  color: var(--accent);
+}
+
+.menu-check .icon {
+  stroke-width: 2.6;
+}
+
+.menu-text b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.menu-text span {
+  color: var(--text2);
+  font-size: 11.5px;
+}
+
+.menu-text code {
+  padding: 0;
+  background: none;
+  font-size: 11px;
+  color: var(--text);
+}

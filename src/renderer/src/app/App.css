@@ -1,0 +1,28 @@
+.app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.titlebar {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 40px;
+  z-index: 50;
+  -webkit-app-region: drag;
+}
+
+.pane {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--win);
+}
+
+.pane-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}

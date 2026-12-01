@@ -1,0 +1,19 @@
+.needs-pill {
+  flex: none;
+  height: 19px;
+  padding: 0 8px;
+  display: inline-grid;
+  align-items: center;
+  border-radius: 10px;
+  border: 0.5px solid var(--orange-border);
+  background: var(--orange-bg);
+  color: var(--orange);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.needs-pill .icon {
+  width: 11px;
+  height: 11px;
+}

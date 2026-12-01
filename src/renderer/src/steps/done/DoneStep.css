@@ -1,0 +1,11 @@
+.pane-body.done {
+  padding-top: 24px;
+}
+
+.next-steps .next-row:first-child {
+  border-radius: 10px 10px 0 0;
+}
+
+.next-steps .next-row:last-child {
+  border-radius: 0 0 10px 10px;
+}

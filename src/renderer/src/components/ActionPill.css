@@ -1,0 +1,38 @@
+.action-pill {
+  flex: none;
+  max-width: 180px;
+  height: 19px;
+  padding: 0 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 19px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.action-pill[data-kind="create"] {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.action-pill[data-kind="replace"] {
+  background: var(--orange-bg);
+  color: var(--orange);
+}
+
+.action-pill[data-kind="merge"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.action-pill[data-kind="keep"] {
+  background: var(--fill2);
+  color: var(--text2);
+}
+
+.action-pill[data-kind="copy"] {
+  background: var(--purple-soft);
+  color: var(--purple);
+}

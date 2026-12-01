@@ -1,0 +1,42 @@
+.tool-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.tool-mark img {
+  width: 64%;
+  height: 64%;
+}
+
+.tool-mark[data-tool="claude"] {
+  background: #d97757;
+}
+
+.tool-mark[data-tool="codex"] {
+  background: #fff;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.15);
+}
+
+.tool-mark[data-tool="codex"] img {
+  width: 80%;
+  height: 80%;
+}
+
+.tool-mark[data-size="large"] {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+}
+
+.tool-mark[data-size="medium"] {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.tool-mark[data-size="small"] {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}

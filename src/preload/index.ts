@@ -1,34 +1,30 @@
-import { contextBridge, ipcRenderer } from "electron";
+import { contextBridge, ipcRenderer, type IpcRendererEvent } from "electron";
 
-import type { RunResult } from "../engine/apply";
-import type { ToolStatus } from "../engine/detect";
-import type { InstalledItems } from "../engine/dependencies";
-import type { Conflict, ConflictChoice, InstallPlan } from "../engine/plan";
-import type { Catalog, Tool } from "../shared/catalog";
+import type { InstallProgress } from "../shared/contracts/run.types";
+import { IPC_CHANNELS } from "../shared/ipc/ipc.constants";
+import type { WizardApi } from "../shared/ipc/ipc.types";
 
-export interface WizardState {
-  catalog: Catalog;
-  tools: ToolStatus[];
-  installed: InstalledItems;
-  canRestore: boolean;
-}
+const api: WizardApi = {
+  platform: process.platform,
+  load: () => ipcRenderer.invoke(IPC_CHANNELS.load),
+  listConflicts: (request) =>
+    ipcRenderer.invoke(IPC_CHANNELS.conflicts, request),
+  plan: (request) => ipcRenderer.invoke(IPC_CHANNELS.plan, request),
+  install: () => ipcRenderer.invoke(IPC_CHANNELS.install),
+  restore: () => ipcRenderer.invoke(IPC_CHANNELS.restore),
+  openApp: (tool) => ipcRenderer.invoke(IPC_CHANNELS.openApp, tool),
+  showBackup: () => ipcRenderer.invoke(IPC_CHANNELS.showBackup),
+  quit: () => ipcRenderer.invoke(IPC_CHANNELS.quit),
+  onProgress: (listener) => {
+    const forward = (_event: IpcRendererEvent, progress: InstallProgress) =>
+      listener(progress);
 
-interface SelectionRequest {
-  selection: string[];
-  targets: Tool[];
-}
+    ipcRenderer.on(IPC_CHANNELS.progress, forward);
 
-const api = {
-  load: (): Promise<WizardState> => ipcRenderer.invoke("wizard:load"),
-  listConflicts: (request: SelectionRequest): Promise<Conflict[]> =>
-    ipcRenderer.invoke("wizard:conflicts", request),
-  plan: (
-    request: SelectionRequest & { resolutions: Record<string, ConflictChoice> },
-  ): Promise<InstallPlan> => ipcRenderer.invoke("wizard:plan", request),
-  install: (): Promise<RunResult> => ipcRenderer.invoke("wizard:install"),
-  restore: (): Promise<RunResult> => ipcRenderer.invoke("wizard:restore"),
+    return () => {
+      ipcRenderer.removeListener(IPC_CHANNELS.progress, forward);
+    };
+  },
 };
-
-export type WizardApi = typeof api;
 
 contextBridge.exposeInMainWorld("wizard", api);

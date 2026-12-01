@@ -1,0 +1,88 @@
+.result-files {
+  margin-bottom: 18px;
+}
+
+.result-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 32px;
+  padding: 0 14px;
+}
+
+.result-row + .result-row {
+  border-top: 0.5px solid var(--sep);
+}
+
+.result-row:hover {
+  background: var(--hover);
+}
+
+.result-row[data-status="failed"] {
+  background: var(--red-bg);
+}
+
+.result-status {
+  width: 14px;
+  height: 14px;
+  display: grid;
+  flex: none;
+}
+
+.result-row[data-status="done"] .result-status {
+  color: var(--green);
+}
+
+.result-row[data-status="failed"] .result-status {
+  color: var(--red);
+}
+
+.result-row[data-status="not-attempted"] .result-status {
+  color: var(--text3);
+}
+
+.result-row[data-status="skipped"] .result-status {
+  color: var(--orange);
+}
+
+.result-name {
+  flex: 0 1 auto;
+  max-width: 200px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.result-row[data-status="not-attempted"] .result-name {
+  color: var(--text2);
+}
+
+.tool-tag {
+  flex: none;
+  color: var(--text3);
+  font-size: 11px;
+}
+
+.result-note {
+  flex: none;
+  color: var(--text2);
+  font-size: 11.5px;
+}
+
+.result-row[data-status="failed"] .result-note {
+  color: var(--red);
+}
+
+.result-row[data-status="skipped"] .result-note {
+  color: var(--orange);
+}
+
+.result-row .path {
+  flex: 1;
+  min-width: 60px;
+  font-size: 11px;
+  color: var(--text3);
+  text-align: right;
+}

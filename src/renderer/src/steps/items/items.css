@@ -1,0 +1,25 @@
+.swap {
+  display: inline-grid;
+}
+
+.swap > span {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.swap-hover {
+  visibility: hidden;
+}
+
+:hover > .swap > .swap-rest,
+:focus-visible > .swap > .swap-rest {
+  visibility: hidden;
+}
+
+:hover > .swap > .swap-hover,
+:focus-visible > .swap > .swap-hover {
+  visibility: visible;
+}

@@ -1,0 +1,142 @@
+.sidebar {
+  width: 210px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 10px;
+  background: var(--side);
+  border-right: 0.5px solid var(--side-border);
+}
+
+.app[data-platform="darwin"] .sidebar {
+  padding-top: 52px;
+}
+
+.side-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text3);
+  padding: 6px 10px 4px;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  text-align: left;
+}
+
+.step:disabled {
+  color: inherit;
+}
+
+.step:not(:disabled):hover {
+  background: var(--fill2);
+}
+
+.step[data-position="future"] {
+  opacity: 0.55;
+}
+
+.step[data-position="current"] {
+  color: var(--on-accent);
+}
+
+.step-highlight {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  background: var(--accent);
+}
+
+.step-icon,
+.step-text,
+.step-mark {
+  position: relative;
+}
+
+.step-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+
+.step-icon .icon {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.8;
+}
+
+.step-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.step-name {
+  display: block;
+  font-weight: 500;
+}
+
+.step-status {
+  display: block;
+  font-size: 11px;
+  color: var(--text2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.step-status[data-warning] {
+  color: var(--orange);
+}
+
+.step-mark {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--green);
+}
+
+.step-mark .icon {
+  stroke-width: 2.6;
+}
+
+.step[data-position="current"] .step-icon,
+.step[data-position="current"] .step-status,
+.step[data-position="current"] .step-mark {
+  color: var(--on-accent);
+}
+
+.side-foot {
+  margin-top: auto;
+  padding: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border-top: 0.5px solid var(--sep);
+}
+
+.side-foot b {
+  display: block;
+  font-weight: 600;
+}
+
+.side-foot small {
+  color: var(--text2);
+  font-size: 11px;
+}

@@ -1,0 +1,40 @@
+.empty {
+  padding: 50px 20px;
+  text-align: center;
+  color: var(--text2);
+}
+
+.empty .icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+  color: var(--text3);
+}
+
+.empty b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.item-group {
+  margin-bottom: 6px;
+}
+
+.item-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 4px;
+}
+
+.item-group-head h2 {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.item-group .group {
+  margin-bottom: 16px;
+  overflow: hidden;
+}

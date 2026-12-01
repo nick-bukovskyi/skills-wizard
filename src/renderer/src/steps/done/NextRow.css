@@ -1,0 +1,19 @@
+.next-row[data-primary] {
+  background: var(--focus);
+}
+
+.next-icon {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.next-icon .icon {
+  width: 16px;
+  height: 16px;
+}

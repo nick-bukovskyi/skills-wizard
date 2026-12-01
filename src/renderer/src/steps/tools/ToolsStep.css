@@ -1,0 +1,87 @@
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 14px;
+}
+
+.row + .row {
+  border-top: 0.5px solid var(--sep);
+}
+
+.row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-title {
+  font-weight: 600;
+}
+
+.row-sub {
+  margin-top: 2px;
+  color: var(--text2);
+  font-size: 12px;
+}
+
+.status-line {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.status-line .separator {
+  width: 1px;
+  height: 12px;
+  margin: 0 8px;
+  background: var(--text3);
+}
+
+.row-sub.warning-text {
+  color: var(--orange);
+}
+
+.row[data-muted] .row-title {
+  color: var(--text2);
+}
+
+.row[data-muted] .row-icon {
+  color: var(--text3);
+}
+
+.row-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.row-icon .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+
+.dot[data-state="installed"] {
+  background: var(--green);
+}
+
+.dot[data-state="config-only"] {
+  background: var(--orange);
+}
+
+.dot[data-state="not-found"] {
+  background: var(--text3);
+}

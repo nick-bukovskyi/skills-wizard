@@ -1,0 +1,31 @@
+.hero-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--win);
+}
+
+.hero-icon svg {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-icon[data-tone="success"] {
+  color: var(--green);
+}
+
+.hero-icon[data-tone="failure"] {
+  color: var(--red);
+}
+
+.hero-icon[data-tone="warning"] {
+  color: var(--orange);
+}

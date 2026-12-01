@@ -1,0 +1,18 @@
+.menu-anchor {
+  position: relative;
+  flex: none;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 40;
+  width: 300px;
+  padding: 4px;
+  border-radius: 9px;
+  border: 0.5px solid var(--sep);
+  background: var(--win);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transform-origin: top right;
+}

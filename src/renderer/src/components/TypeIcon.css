@@ -1,0 +1,10 @@
+.type-icon {
+  width: 15px;
+  height: 15px;
+  display: grid;
+  color: var(--text2);
+}
+
+.type-icon .icon {
+  stroke-width: 1.8;
+}

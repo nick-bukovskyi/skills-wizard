@@ -1,0 +1,14 @@
+.tree-card {
+  margin-bottom: 18px;
+}
+
+.tree-card-head {
+  margin-bottom: 8px;
+  margin-left: 2px;
+}
+
+.tree-card-words {
+  margin-left: 4px;
+  color: var(--text2);
+  font-size: 12.5px;
+}

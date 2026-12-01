@@ -13,5 +13,9 @@ export default defineConfig({
   },
   renderer: {
     plugins: [react()],
+    build: {
+      // The renderer CSP allows no data: URLs, so assets must stay separate files
+      assetsInlineLimit: 0,
+    },
   },
 });

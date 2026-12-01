@@ -1,0 +1,28 @@
+.alert {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 0.5px solid var(--red-border);
+  background: var(--red-bg);
+  font-size: 12.5px;
+  text-align: left;
+}
+
+.alert > .icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 1px;
+  color: var(--red);
+}
+
+.alert b {
+  display: block;
+}
+
+.details-toggle {
+  margin-top: 4px;
+  color: var(--text2);
+}

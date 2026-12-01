@@ -1,0 +1,32 @@
+.menu.legend {
+  width: 340px;
+  padding: 8px 10px;
+}
+
+.legend-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 2px;
+  color: var(--text2);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.legend-row + .legend-row {
+  border-top: 0.5px solid var(--sep);
+}
+
+.legend-row .icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 1px;
+  stroke-width: 1.8;
+}
+
+.legend-row b {
+  color: var(--text);
+  font-weight: 600;
+}

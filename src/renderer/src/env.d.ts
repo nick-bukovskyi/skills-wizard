@@ -1,4 +1,4 @@
-import type { WizardApi } from "../../preload";
+import type { WizardApi } from "../../shared/ipc/ipc.types";
 
 declare global {
   interface Window {

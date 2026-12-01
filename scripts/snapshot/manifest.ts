@@ -1,7 +1,8 @@
-import type { ItemType, Tool } from "../../src/shared/catalog";
+import type { ItemType, Tool } from "../../src/shared/catalog/catalog.schema";
 
 export interface ManifestItem {
   id: string;
+  title: string;
   type: ItemType;
   tools: Tool[];
   summary: string;
@@ -14,6 +15,7 @@ const BOTH: Tool[] = ["claude", "codex"];
 export const manifest: ManifestItem[] = [
   {
     id: "global-rules",
+    title: "Global rules",
     type: "rules",
     tools: BOTH,
     summary:
@@ -22,6 +24,7 @@ export const manifest: ManifestItem[] = [
   },
   {
     id: "coding-standard",
+    title: "Coding standard",
     type: "standard",
     tools: BOTH,
     summary:
@@ -29,19 +32,16 @@ export const manifest: ManifestItem[] = [
   },
   {
     id: "scope",
+    title: "Scope a feature",
     type: "skill",
     tools: BOTH,
     summary:
       "Turns a feature idea into a scope by resolving every decision with you in question rounds",
-    suggests: [
-      "codebase-design",
-      "prototype",
-      "improve-codebase-architecture",
-      "decompose-scope",
-    ],
+    suggests: ["prototype", "decompose-scope"],
   },
   {
     id: "decompose-scope",
+    title: "Split a scope into tasks",
     type: "skill",
     tools: BOTH,
     summary:
@@ -50,6 +50,7 @@ export const manifest: ManifestItem[] = [
   },
   {
     id: "implement-task",
+    title: "Implement a task",
     type: "skill",
     tools: BOTH,
     summary:
@@ -58,6 +59,7 @@ export const manifest: ManifestItem[] = [
   },
   {
     id: "orchestrate",
+    title: "Orchestrate tasks",
     type: "skill",
     tools: BOTH,
     summary:
@@ -67,6 +69,7 @@ export const manifest: ManifestItem[] = [
   },
   {
     id: "review-task",
+    title: "Review a task",
     type: "skill",
     tools: BOTH,
     summary:
@@ -76,28 +79,14 @@ export const manifest: ManifestItem[] = [
   },
   {
     id: "format-code",
+    title: "Format code",
     type: "skill",
     tools: BOTH,
     summary: "Formats and cleans up code with no behavior change",
   },
   {
-    id: "codebase-design",
-    type: "skill",
-    tools: BOTH,
-    summary:
-      "Reference terms and principles for module shape, interfaces, and seams",
-  },
-  {
-    id: "improve-codebase-architecture",
-    type: "skill",
-    tools: BOTH,
-    summary:
-      "Finds structural problems in a codebase and shows them in a visual HTML report",
-    requires: ["codebase-design", "prototyper"],
-    suggests: ["coding-standard"],
-  },
-  {
     id: "prototype",
+    title: "Build a prototype",
     type: "skill",
     tools: BOTH,
     summary: "Builds a throwaway prototype that answers one design question",
@@ -105,12 +94,14 @@ export const manifest: ManifestItem[] = [
   },
   {
     id: "commit",
+    title: "Commit changes",
     type: "skill",
     tools: BOTH,
     summary: "Commits local changes as logical commits with your message rules",
   },
   {
     id: "pr",
+    title: "Write a pull request",
     type: "skill",
     tools: BOTH,
     summary:
@@ -118,6 +109,7 @@ export const manifest: ManifestItem[] = [
   },
   {
     id: "handoff",
+    title: "Write a handoff",
     type: "skill",
     tools: BOTH,
     summary:
@@ -125,20 +117,15 @@ export const manifest: ManifestItem[] = [
   },
   {
     id: "finish",
+    title: "Finish a chat",
     type: "skill",
     tools: BOTH,
     summary:
       "Closes a chat cleanly and removes the worktrees, branches, and temp files it made",
   },
   {
-    id: "retro",
-    type: "skill",
-    tools: BOTH,
-    summary:
-      "Reviews a finished session and suggests improvements to rules, skills, and tools",
-  },
-  {
     id: "sub-chat",
+    title: "Sub-chats",
     type: "skill",
     tools: ["claude"],
     summary:
@@ -146,13 +133,15 @@ export const manifest: ManifestItem[] = [
   },
   {
     id: "chrome-test",
+    title: "Test in Chrome",
     type: "skill",
-    tools: ["codex"],
+    tools: BOTH,
     summary:
       "Tests a feature in Google Chrome through realistic happy paths and edge cases",
   },
   {
     id: "implementer",
+    title: "Implementer",
     type: "agent",
     tools: BOTH,
     summary: "Subagent that implements one task by following implement-task",
@@ -160,6 +149,7 @@ export const manifest: ManifestItem[] = [
   },
   {
     id: "reviewer",
+    title: "Reviewer",
     type: "agent",
     tools: BOTH,
     summary:
@@ -168,6 +158,7 @@ export const manifest: ManifestItem[] = [
   },
   {
     id: "prototyper",
+    title: "Prototyper",
     type: "agent",
     tools: BOTH,
     summary: "Subagent that builds one throwaway visual for a decision",

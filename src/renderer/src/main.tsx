@@ -1,8 +1,10 @@
+import { MotionConfig } from "motion/react";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-import "./styles.css";
-import { App } from "./App";
+import "./theme/tokens.css";
+import "./theme/base.css";
+import { App } from "./app/App";
 
 const rootElement = document.getElementById("root");
 
@@ -12,6 +14,8 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <MotionConfig reducedMotion="user">
+      <App />
+    </MotionConfig>
   </StrictMode>,
 );
